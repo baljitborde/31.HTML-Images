@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HTML Images – Year 7 Pre-learning</title>
+<link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+<style>
+input[type="radio"] { position:absolute; opacity:0; width:0; height:0; pointer-events:none; }
+
+label.opt {
+  display:block;
+  font-family:'Lato',sans-serif;
+  font-size:14pt;
+  padding:11px 18px;
+  border:2px solid #d0d0d0;
+  border-radius:6px;
+  background:#ffffff;
+  color:#333333;
+  cursor:pointer;
+  margin-bottom:10px;
+  line-height:1.4;
+  user-select:none;
+  -webkit-user-select:none;
+}
+label.opt:hover { background:#e3f2fd; border-color:#007BA6; }
+
+label.word-chip {
+  display:inline-block;
+  font-family:'Courier New',Courier,monospace;
+  font-size:13pt;
+  font-weight:700;
+  padding:8px 18px;
+  border:2px solid #d0d0d0;
+  border-radius:6px;
+  background:#ffffff;
+  color:#333333;
+  cursor:pointer;
+  margin:4px 6px 4px 0;
+  line-height:1.4;
+  user-select:none;
+  -webkit-user-select:none;
+}
+label.word-chip:hover { background:#e3f2fd; border-color:#007BA6; }
+
+.fb { display:none; font-family:'Lato',sans-serif; font-size:14pt; line-height:1.65; padding:14px 18px; border-radius:6px; margin-top:14px; }
+.fb-ok  { background:#e8f5e9; color:#1b5e20; border:1px solid #81c784; }
+.fb-bad { background:#ffebee; color:#7f0000; border:1px solid #ef9a9a; }
+.reveal-correct { display:none; }
+
+/* Q1 MCQ — img self-closing, correct = b */
+#q1_a:checked ~ .qbox1 label.opt,#q1_b:checked ~ .qbox1 label.opt,#q1_c:checked ~ .qbox1 label.opt,#q1_d:checked ~ .qbox1 label.opt { pointer-events:none; cursor:default; }
+#q1_b:checked ~ .qbox1 label[for="q1_b"] { background:#e8f5e9; border-color:#388e3c; color:#1b5e20; font-weight:700; }
+#q1_b:checked ~ .qbox1 .fb1-ok { display:block; }
+#q1_a:checked ~ .qbox1 label[for="q1_a"] { background:#ffebee; border-color:#C62828; color:#7f0000; }
+#q1_a:checked ~ .qbox1 label[for="q1_b"] { background:#e8f5e9; border-color:#388e3c; color:#1b5e20; font-weight:700; }
+#q1_a:checked ~ .qbox1 .fb1-bad { display:block; }
+#q1_c:checked ~ .qbox1 label[for="q1_c"] { background:#ffebee; border-color:#C62828; color:#7f0000; }
+#q1_c:checked ~ .qbox1 label[for="q1_b"] { background:#e8f5e9; border-color:#388e3c; color:#1b5e20; font-weight:700; }
+#q1_c:checked ~ .qbox1 .fb1-bad2 { display:block; }
+#q1_d:checked ~ .qbox1 label[for="q1_d"] { background:#ffebee; border-color:#C62828; color:#7f0000; }
+#q1_d:checked ~ .qbox1 label[for="q1_b"] { background:#e8f5e9; border-color:#388e3c; color:#1b5e20; font-weight:700; }
+#q1_d:checked ~ .qbox1 .fb1-bad3 { display:block; }
+
+/* Q2 FITG — src attribute, correct = c */
+#q2_a:checked ~ .qbox2 label.word-chip,#q2_b:checked ~ .qbox2 label.word-chip,#q2_c:checked ~ .qbox2 label.word-chip,#q2_d:checked ~ .qbox2 label.word-chip { pointer-events:none; cursor:default; }
+#q2_c:checked ~ .qbox2 label[for="q2_c"] { background:#e8f5e9; border-color:#388e3c; color:#1b5e20; }
+#q2_c:checked ~ .qbox2 .fb2-ok { display:block; }
+#q2_c:checked ~ .qbox2 .reveal-correct { display:block; }
+#q2_a:checked ~ .qbox2 label[for="q2_a"] { background:#ffebee; border-color:#C62828; color:#7f0000; }
+#q2_a:checked ~ .qbox2 label[for="q2_c"] { background:#e8f5e9; border-color:#388e3c; color:#1b5e20; }
+#q2_a:checked ~ .qbox2 .fb2-bad { display:block; }
+#q2_b:checked ~ .qbox2 label[for="q2_b"] { background:#ffebee; border-color:#C62828; color:#7f0000; }
+#q2_b:checked ~ .qbox2 label[for="q2_c"] { background:#e8f5e9; border-color:#388e3c; color:#1b5e20; }
+#q2_b:checked ~ .qbox2 .fb2-bad2 { display:block; }
+#q2_d:checked ~ .qbox2 label[for="q2_d"] { background:#ffebee; border-color:#C62828; color:#7f0000; }
+#q2_d:checked ~ .qbox2 label[for="q2_c"] { background:#e8f5e9; border-color:#388e3c; color:#1b5e20; }
+#q2_d:checked ~ .qbox2 .fb2-bad3 { display:block; }
+
+/* Q3 MCQ — alt attribute, correct = a */
+#q3_a:checked ~ .qbox3 label.opt,#q3_b:checked ~ .qbox3 label.opt,#q3_c:checked ~ .qbox3 label.opt,#q3_d:checked ~ .qbox3 label.opt { pointer-events:none; cursor:default; }
+#q3_a:checked ~ .qbox3 label[for="q3_a"] { background:#e8f5e9; border-color:#388e3c; color:#1b5e20; font-weight:700; }
+#q3_a:checked ~ .qbox3 .fb3-ok { display:block; }
+#q3_b:checked ~ .qbox3 label[for="q3_b"] { background:#ffebee; border-color:#C62828; color:#7f0000; }
+#q3_b:checked ~ .qbox3 label[for="q3_a"] { background:#e8f5e9; border-color:#388e3c; color:#1b5e20; font-weight:700; }
+#q3_b:checked ~ .qbox3 .fb3-bad { display:block; }
+#q3_c:checked ~ .qbox3 label[for="q3_c"] { background:#ffebee; border-color:#C62828; color:#7f0000; }
+#q3_c:checked ~ .qbox3 label[for="q3_a"] { background:#e8f5e9; border-color:#388e3c; color:#1b5e20; font-weight:700; }
+#q3_c:checked ~ .qbox3 .fb3-bad2 { display:block; }
+#q3_d:checked ~ .qbox3 label[for="q3_d"] { background:#ffebee; border-color:#C62828; color:#7f0000; }
+#q3_d:checked ~ .qbox3 label[for="q3_a"] { background:#e8f5e9; border-color:#388e3c; color:#1b5e20; font-weight:700; }
+#q3_d:checked ~ .qbox3 .fb3-bad3 { display:block; }
+
+/* Q4 FITG — width, correct = b */
+#q4_a:checked ~ .qbox4 label.word-chip,#q4_b:checked ~ .qbox4 label.word-chip,#q4_c:checked ~ .qbox4 label.word-chip,#q4_d:checked ~ .qbox4 label.word-chip { pointer-events:none; cursor:default; }
+#q4_b:checked ~ .qbox4 label[for="q4_b"] { background:#e8f5e9; border-color:#388e3c; color:#1b5e20; }
+#q4_b:checked ~ .qbox4 .fb4-ok { display:block; }
+#q4_b:checked ~ .qbox4 .reveal-correct { display:block; }
+#q4_a:checked ~ .qbox4 label[for="q4_a"] { background:#ffebee; border-color:#C62828; color:#7f0000; }
+#q4_a:checked ~ .qbox4 label[for="q4_b"] { background:#e8f5e9; border-color:#388e3c; color:#1b5e20; }
+#q4_a:checked ~ .qbox4 .fb4-bad { display:block; }
+#q4_c:checked ~ .qbox4 label[for="q4_c"] { background:#ffebee; border-color:#C62828; color:#7f0000; }
+#q4_c:checked ~ .qbox4 label[for="q4_b"] { background:#e8f5e9; border-color:#388e3c; color:#1b5e20; }
+#q4_c:checked ~ .qbox4 .fb4-bad2 { display:block; }
+#q4_d:checked ~ .qbox4 label[for="q4_d"] { background:#ffebee; border-color:#C62828; color:#7f0000; }
+#q4_d:checked ~ .qbox4 label[for="q4_b"] { background:#e8f5e9; border-color:#388e3c; color:#1b5e20; }
+#q4_d:checked ~ .qbox4 .fb4-bad3 { display:block; }
+
+/* Q5 MCQ — proportions, correct = c */
+#q5_a:checked ~ .qbox5 label.opt,#q5_b:checked ~ .qbox5 label.opt,#q5_c:checked ~ .qbox5 label.opt,#q5_d:checked ~ .qbox5 label.opt { pointer-events:none; cursor:default; }
+#q5_c:checked ~ .qbox5 label[for="q5_c"] { background:#e8f5e9; border-color:#388e3c; color:#1b5e20; font-weight:700; }
+#q5_c:checked ~ .qbox5 .fb5-ok { display:block; }
+#q5_a:checked ~ .qbox5 label[for="q5_a"] { background:#ffebee; border-color:#C62828; color:#7f0000; }
+#q5_a:checked ~ .qbox5 label[for="q5_c"] { background:#e8f5e9; border-color:#388e3c; color:#1b5e20; font-weight:700; }
+#q5_a:checked ~ .qbox5 .fb5-bad { display:block; }
+#q5_b:checked ~ .qbox5 label[for="q5_b"] { background:#ffebee; border-color:#C62828; color:#7f0000; }
+#q5_b:checked ~ .qbox5 label[for="q5_c"] { background:#e8f5e9; border-color:#388e3c; color:#1b5e20; font-weight:700; }
+#q5_b:checked ~ .qbox5 .fb5-bad2 { display:block; }
+#q5_d:checked ~ .qbox5 label[for="q5_d"] { background:#ffebee; border-color:#C62828; color:#7f0000; }
+#q5_d:checked ~ .qbox5 label[for="q5_c"] { background:#e8f5e9; border-color:#388e3c; color:#1b5e20; font-weight:700; }
+#q5_d:checked ~ .qbox5 .fb5-bad3 { display:block; }
+
+/* Q6 FITG — align left, correct = a */
+#q6_a:checked ~ .qbox6 label.word-chip,#q6_b:checked ~ .qbox6 label.word-chip,#q6_c:checked ~ .qbox6 label.word-chip,#q6_d:checked ~ .qbox6 label.word-chip { pointer-events:none; cursor:default; }
+#q6_a:checked ~ .qbox6 label[for="q6_a"] { background:#e8f5e9; border-color:#388e3c; color:#1b5e20; }
+#q6_a:checked ~ .qbox6 .fb6-ok { display:block; }
+#q6_a:checked ~ .qbox6 .reveal-correct { display:block; }
+#q6_b:checked ~ .qbox6 label[for="q6_b"] { background:#ffebee; border-color:#C62828; color:#7f0000; }
+#q6_b:checked ~ .qbox6 label[for="q6_a"] { background:#e8f5e9; border-color:#388e3c; color:#1b5e20; }
+#q6_b:checked ~ .qbox6 .fb6-bad { display:block; }
+#q6_c:checked ~ .qbox6 label[for="q6_c"] { background:#ffebee; border-color:#C62828; color:#7f0000; }
+#q6_c:checked ~ .qbox6 label[for="q6_a"] { background:#e8f5e9; border-color:#388e3c; color:#1b5e20; }
+#q6_c:checked ~ .qbox6 .fb6-bad2 { display:block; }
+#q6_d:checked ~ .qbox6 label[for="q6_d"] { background:#ffebee; border-color:#C62828; color:#7f0000; }
+#q6_d:checked ~ .qbox6 label[for="q6_a"] { background:#e8f5e9; border-color:#388e3c; color:#1b5e20; }
+#q6_d:checked ~ .qbox6 .fb6-bad3 { display:block; }
+
+/* Q7 MCQ — border attribute, correct = d */
+#q7_a:checked ~ .qbox7 label.opt,#q7_b:checked ~ .qbox7 label.opt,#q7_c:checked ~ .qbox7 label.opt,#q7_d:checked ~ .qbox7 label.opt { pointer-events:none; cursor:default; }
+#q7_d:checked ~ .qbox7 label[for="q7_d"] { background:#e8f5e9; border-color:#388e3c; color:#1b5e20; font-weight:700; }
+#q7_d:checked ~ .qbox7 .fb7-ok { display:block; }
+#q7_a:checked ~ .qbox7 label[for="q7_a"] { background:#ffebee; border-color:#C62828; color:#7f0000; }
+#q7_a:checked ~ .qbox7 label[for="q7_d"] { background:#e8f5e9; border-color:#388e3c; color:#1b5e20; font-weight:700; }
+#q7_a:checked ~ .qbox7 .fb7-bad { display:block; }
+#q7_b:checked ~ .qbox7 label[for="q7_b"] { background:#ffebee; border-color:#C62828; color:#7f0000; }
+#q7_b:checked ~ .qbox7 label[for="q7_d"] { background:#e8f5e9; border-color:#388e3c; color:#1b5e20; font-weight:700; }
+#q7_b:checked ~ .qbox7 .fb7-bad2 { display:block; }
+#q7_c:checked ~ .qbox7 label[for="q7_c"] { background:#ffebee; border-color:#C62828; color:#7f0000; }
+#q7_c:checked ~ .qbox7 label[for="q7_d"] { background:#e8f5e9; border-color:#388e3c; color:#1b5e20; font-weight:700; }
+#q7_c:checked ~ .qbox7 .fb7-bad3 { display:block; }
+
+/* Q8 FITG — challenge spot the error, correct = d */
+#q8_a:checked ~ .qbox8 label.word-chip,#q8_b:checked ~ .qbox8 label.word-chip,#q8_c:checked ~ .qbox8 label.word-chip,#q8_d:checked ~ .qbox8 label.word-chip { pointer-events:none; cursor:default; }
+#q8_d:checked ~ .qbox8 label[for="q8_d"] { background:#e8f5e9; border-color:#388e3c; color:#1b5e20; }
+#q8_d:checked ~ .qbox8 .fb8-ok { display:block; }
+#q8_d:checked ~ .qbox8 .reveal-correct { display:block; }
+#q8_a:checked ~ .qbox8 label[for="q8_a"] { background:#ffebee; border-color:#C62828; color:#7f0000; }
+#q8_a:checked ~ .qbox8 label[for="q8_d"] { background:#e8f5e9; border-color:#388e3c; color:#1b5e20; }
+#q8_a:checked ~ .qbox8 .fb8-bad { display:block; }
+#q8_b:checked ~ .qbox8 label[for="q8_b"] { background:#ffebee; border-color:#C62828; color:#7f0000; }
+#q8_b:checked ~ .qbox8 label[for="q8_d"] { background:#e8f5e9; border-color:#388e3c; color:#1b5e20; }
+#q8_b:checked ~ .qbox8 .fb8-bad2 { display:block; }
+#q8_c:checked ~ .qbox8 label[for="q8_c"] { background:#ffebee; border-color:#C62828; color:#7f0000; }
+#q8_c:checked ~ .qbox8 label[for="q8_d"] { background:#e8f5e9; border-color:#388e3c; color:#1b5e20; }
+#q8_c:checked ~ .qbox8 .fb8-bad3 { display:block; }
+</style>
+</head>
+<body style="margin:0;padding:0;background:#f5f5f5;font-family:'Lato',sans-serif;font-size:14pt;color:#333333;line-height:1.65;">
+<div style="max-width:900px;margin:0 auto;padding:0 0 60px;">
+
+<!-- TITLE BANNER -->
+<div style="background:#007BA6;padding:32px 40px 28px;">
+  <div style="font-family:'Lato',sans-serif;font-size:24pt;font-weight:700;color:#ffffff;margin:0 0 6px;">HTML Images</div>
+  <div style="font-family:'Lato',sans-serif;font-size:14pt;color:rgba(255,255,255,0.88);">Pre-learning &nbsp;|&nbsp; Year 7 Computer Science</div>
+  <div style="margin-top:14px;display:flex;gap:12px;flex-wrap:wrap;">
+    <span style="background:rgba(255,255,255,0.2);color:#fff;font-family:'Lato',sans-serif;font-size:11pt;font-weight:700;padding:4px 14px;border-radius:20px;">&#9679; 15 minutes</span>
+    <span style="background:rgba(255,255,255,0.2);color:#fff;font-family:'Lato',sans-serif;font-size:11pt;font-weight:700;padding:4px 14px;border-radius:20px;">&#9679; 4 sections</span>
+    <span style="background:rgba(255,255,255,0.2);color:#fff;font-family:'Lato',sans-serif;font-size:11pt;font-weight:700;padding:4px 14px;border-radius:20px;">&#9679; 8 interactive questions</span>
+  </div>
+</div>
+
+<!-- CONTENTS -->
+<div style="background:#ffffff;border-bottom:1px solid #d0d0d0;padding:20px 40px;">
+  <div style="font-family:'Lato',sans-serif;font-size:12pt;font-weight:700;color:#007BA6;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:12px;">Contents</div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px;">
+    <div style="display:flex;align-items:center;gap:8px;font-family:'Lato',sans-serif;font-size:12pt;color:#333333;"><div style="min-width:22px;height:22px;border-radius:50%;background:#007BA6;color:#fff;font-size:10pt;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;">1</div>Inserting an Image</div>
+    <div style="display:flex;align-items:center;gap:8px;font-family:'Lato',sans-serif;font-size:12pt;color:#333333;"><div style="min-width:22px;height:22px;border-radius:50%;background:#007BA6;color:#fff;font-size:10pt;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;">2</div>The alt Attribute</div>
+    <div style="display:flex;align-items:center;gap:8px;font-family:'Lato',sans-serif;font-size:12pt;color:#333333;"><div style="min-width:22px;height:22px;border-radius:50%;background:#007BA6;color:#fff;font-size:10pt;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;">3</div>Changing Image Size</div>
+    <div style="display:flex;align-items:center;gap:8px;font-family:'Lato',sans-serif;font-size:12pt;color:#333333;"><div style="min-width:22px;height:22px;border-radius:50%;background:#007BA6;color:#fff;font-size:10pt;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;">4</div>Alignment &amp; Border</div>
+    <div style="display:flex;align-items:center;gap:8px;font-family:'Lato',sans-serif;font-size:12pt;color:#333333;"><div style="min-width:22px;height:22px;border-radius:50%;background:#007BA6;color:#fff;font-size:10pt;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;">&#10003;</div>Summary</div>
+  </div>
+</div>
+
+<div style="padding:40px 40px 0;">
+
+<!-- ============================================================
+     SECTION 1 — INSERTING AN IMAGE
+============================================================ -->
+<div style="margin-bottom:48px;padding-bottom:48px;border-bottom:1px solid #d0d0d0;">
+  <div style="display:flex;align-items:center;gap:14px;margin-bottom:20px;padding-bottom:14px;border-bottom:2px solid #007BA6;">
+    <div style="min-width:36px;height:36px;border-radius:50%;background:#007BA6;color:#fff;font-family:'Lato',sans-serif;font-size:14pt;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;">1</div>
+    <div style="font-family:'Lato',sans-serif;font-size:18pt;font-weight:700;color:#007BA6;">Inserting an Image</div>
+    <div style="margin-left:auto;font-family:'Lato',sans-serif;font-size:10pt;font-weight:700;color:#007BA6;background:#e3f2fd;padding:4px 12px;border-radius:20px;white-space:nowrap;border:1px solid #b3d4e8;flex-shrink:0;">&#9679; ~4 minutes</div>
+  </div>
+
+  <div style="background:#ffffff;border:1px solid #d0d0d0;border-radius:6px;padding:18px 22px;margin-bottom:16px;">
+    <p style="font-family:'Lato',sans-serif;font-size:14pt;color:#333333;line-height:1.65;margin:0 0 12px;">To add an image to a web page you use the <strong style="color:#C62828;"><code style="font-family:'Courier New',monospace;">&lt;img&gt;</code></strong> tag. Unlike most HTML tags, <code style="font-family:'Courier New',monospace;">&lt;img&gt;</code> is a <strong>self-closing tag</strong> &mdash; it stands alone and does not have a closing pair. You never write <code style="font-family:'Courier New',monospace;">&lt;/img&gt;</code>.</p>
+    <p style="font-family:'Lato',sans-serif;font-size:14pt;color:#333333;line-height:1.65;margin:0;">Instead, all the information the browser needs is given through <strong>attributes</strong> placed inside the opening tag itself.</p>
+  </div>
+
+  <div style="border-left:4px solid #007BA6;background:#e3f2fd;padding:14px 18px;border-radius:0 6px 6px 0;margin:16px 0;">
+    <div style="font-family:'Lato',sans-serif;font-size:11pt;font-weight:700;color:#007BA6;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:6px;">&#128161; Think of it this way</div>
+    <p style="font-family:'Lato',sans-serif;font-size:14pt;color:#0d47a1;line-height:1.6;margin:0;">The <code style="font-family:'Courier New',monospace;">&lt;img&gt;</code> tag is like an <strong>empty picture frame</strong> on a wall. The frame is just a placeholder &mdash; it has a label on the back saying exactly <em>which</em> photo to fetch and display. That label is the <code style="font-family:'Courier New',monospace;">src</code> attribute.</p>
+  </div>
+
+  <div style="background:#ffffff;border:1px solid #d0d0d0;border-radius:6px;padding:18px 22px;margin:16px 0;">
+    <div style="font-family:'Lato',sans-serif;font-size:12pt;font-weight:700;color:#007BA6;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:12px;">Key facts about &lt;img&gt;</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+      <div style="background:#f5f5f5;border-radius:6px;padding:12px 16px;"><div style="font-family:'Lato',sans-serif;font-size:11pt;font-weight:700;color:#007BA6;margin-bottom:4px;">Self-closing?</div><div style="font-family:'Lato',sans-serif;font-size:13pt;color:#333333;">Yes &mdash; write <code style="font-family:'Courier New',monospace;">&lt;img&gt;</code> alone. No <code style="font-family:'Courier New',monospace;">&lt;/img&gt;</code> needed</div></div>
+      <div style="background:#f5f5f5;border-radius:6px;padding:12px 16px;"><div style="font-family:'Lato',sans-serif;font-size:11pt;font-weight:700;color:#007BA6;margin-bottom:4px;">Must-have attribute</div><div style="font-family:'Lato',sans-serif;font-size:13pt;color:#333333;"><code style="font-family:'Courier New',monospace;">src</code> &mdash; short for <em>source</em>; the filename of the image</div></div>
+      <div style="background:#f5f5f5;border-radius:6px;padding:12px 16px;"><div style="font-family:'Lato',sans-serif;font-size:11pt;font-weight:700;color:#007BA6;margin-bottom:4px;">Image file types</div><div style="font-family:'Lato',sans-serif;font-size:13pt;color:#333333;">.jpg &nbsp;&middot;&nbsp; .png &nbsp;&middot;&nbsp; .gif &nbsp;&middot;&nbsp; .webp</div></div>
+      <div style="background:#f5f5f5;border-radius:6px;padding:12px 16px;"><div style="font-family:'Lato',sans-serif;font-size:11pt;font-weight:700;color:#007BA6;margin-bottom:4px;">Where to save images</div><div style="font-family:'Lato',sans-serif;font-size:13pt;color:#333333;">In the <strong>same folder</strong> as your HTML file &mdash; then just use the filename</div></div>
+    </div>
+  </div>
+
+  <div style="background:#ffffff;border:1px solid #d0d0d0;border-radius:6px;padding:18px 22px;margin:16px 0;">
+    <div style="font-family:'Lato',sans-serif;font-size:12pt;font-weight:700;color:#007BA6;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:12px;">Anatomy of a basic &lt;img&gt; tag</div>
+    <div style="background:#1e1e2e;border-radius:6px;padding:16px 20px;overflow-x:auto;margin-bottom:14px;">
+      <code style="font-family:'Courier New',Courier,monospace;font-size:13pt;line-height:1.9;color:#cdd6f4;white-space:pre;display:block;"><span style="color:#89b4fa;">&lt;img</span>  <span style="color:#a6e3a1;">src</span>=<span style="color:#fab387;">"cat.jpg"</span>  <span style="color:#a6e3a1;">alt</span>=<span style="color:#fab387;">"A fluffy cat sitting in the sun"</span><span style="color:#89b4fa;">&gt;</span></code>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+      <div style="background:#f5f5f5;border-radius:6px;padding:12px 16px;border-left:4px solid #C62828;"><div style="font-family:'Courier New',monospace;font-size:13pt;font-weight:700;color:#C62828;margin-bottom:4px;">src="cat.jpg"</div><div style="font-family:'Lato',sans-serif;font-size:13pt;color:#333;"><strong>Source</strong> &mdash; the filename the browser fetches and displays.</div></div>
+      <div style="background:#f5f5f5;border-radius:6px;padding:12px 16px;border-left:4px solid #007BA6;"><div style="font-family:'Courier New',monospace;font-size:13pt;font-weight:700;color:#007BA6;margin-bottom:4px;">alt="A fluffy cat..."</div><div style="font-family:'Lato',sans-serif;font-size:13pt;color:#333;"><strong>Alternative text</strong> &mdash; shown if the image cannot load.</div></div>
+    </div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0;">
+    <div>
+      <div style="font-family:'Lato',sans-serif;font-size:12pt;font-weight:700;color:#007BA6;margin-bottom:8px;text-transform:uppercase;letter-spacing:0.04em;">HTML Code</div>
+      <div style="background:#1e1e2e;border-radius:6px;padding:14px 18px;overflow-x:auto;height:100%;">
+        <code style="font-family:'Courier New',Courier,monospace;font-size:12pt;line-height:1.8;color:#cdd6f4;white-space:pre;display:block;"><span style="color:#89dceb;">&lt;p&gt;</span>My favourite animal:<span style="color:#89dceb;">&lt;/p&gt;</span>
+<span style="color:#89b4fa;">&lt;img</span> <span style="color:#a6e3a1;">src</span>=<span style="color:#fab387;">"cat.jpg"</span>
+     <span style="color:#a6e3a1;">alt</span>=<span style="color:#fab387;">"A fluffy cat"</span><span style="color:#89b4fa;">&gt;</span></code>
+      </div>
+    </div>
+    <div>
+      <div style="font-family:'Lato',sans-serif;font-size:12pt;font-weight:700;color:#007BA6;margin-bottom:8px;text-transform:uppercase;letter-spacing:0.04em;">What it looks like in a browser</div>
+      <div style="background:#ffffff;border:2px solid #d0d0d0;border-radius:6px;padding:16px 20px;height:calc(100% - 36px);">
+        <p style="font-family:'Lato',sans-serif;font-size:13pt;color:#333;margin:0 0 10px;">My favourite animal:</p>
+        <div style="width:120px;height:90px;background:#e3f2fd;border:2px dashed #007BA6;border-radius:6px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;"><span style="font-size:28px;">&#128444;&#65039;</span><span style="font-family:'Lato',sans-serif;font-size:9pt;font-weight:700;color:#007BA6;">cat.jpg</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q1 MCQ -->
+  <div style="background:#fafafa;border:1px solid #d0d0d0;border-radius:6px;padding:18px 22px;margin-top:20px;">
+    <div style="font-family:'Lato',sans-serif;font-size:11pt;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:#00796B;margin-bottom:10px;">&#10003; Check your understanding</div>
+    <div style="font-family:'Lato',sans-serif;font-size:14pt;font-weight:700;color:#333333;margin-bottom:14px;line-height:1.5;">Which statement about the <code style="font-family:'Courier New',monospace;">&lt;img&gt;</code> tag is <strong>correct</strong>?</div>
+    <input type="radio" id="q1_a" name="q1">
+    <input type="radio" id="q1_b" name="q1">
+    <input type="radio" id="q1_c" name="q1">
+    <input type="radio" id="q1_d" name="q1">
+    <div class="qbox1">
+      <label for="q1_a" class="opt">You must write the filename between opening and closing tags, like <code style="font-family:'Courier New',monospace;">&lt;img&gt;cat.jpg&lt;/img&gt;</code></label>
+      <label for="q1_b" class="opt">The <code style="font-family:'Courier New',monospace;">&lt;img&gt;</code> tag is self-closing &mdash; it stands alone with no closing tag, and uses attributes to hold all the information the browser needs</label>
+      <label for="q1_c" class="opt">The correct tag for images is <code style="font-family:'Courier New',monospace;">&lt;image&gt;</code> with a closing <code style="font-family:'Courier New',monospace;">&lt;/image&gt;</code></label>
+      <label for="q1_d" class="opt">You need to download a special plugin before the browser can display <code style="font-family:'Courier New',monospace;">&lt;img&gt;</code> tags</label>
+      <div class="fb fb-ok fb1-ok">&#10003; Correct! <code style="font-family:'Courier New',monospace;">&lt;img&gt;</code> is a <strong>self-closing</strong> (void) tag. All the information &mdash; filename, description, size &mdash; goes inside the opening tag as attributes. You never write <code style="font-family:'Courier New',monospace;">&lt;/img&gt;</code>.</div>
+      <div class="fb fb-bad fb1-bad">&#10007; <code style="font-family:'Courier New',monospace;">&lt;img&gt;</code> is self-closing &mdash; there is no closing pair and no content goes between tags. The filename belongs in the <code style="font-family:'Courier New',monospace;">src</code> attribute: <code style="font-family:'Courier New',monospace;">&lt;img src="cat.jpg" alt="cat"&gt;</code></div>
+      <div class="fb fb-bad fb1-bad2">&#10007; <code style="font-family:'Courier New',monospace;">&lt;image&gt;</code> is not a valid HTML tag &mdash; it does not exist! The correct tag is <code style="font-family:'Courier New',monospace;">&lt;img&gt;</code>, and it is self-closing with no closing pair at all.</div>
+      <div class="fb fb-bad fb1-bad3">&#10007; No plugin is needed. <code style="font-family:'Courier New',monospace;">&lt;img&gt;</code> has been built into every web browser since the early days of the internet &mdash; it works straight away.</div>
+    </div>
+  </div>
+
+  <!-- Q2 FITG -->
+  <div style="background:#fafafa;border:1px solid #d0d0d0;border-radius:6px;padding:18px 22px;margin-top:20px;">
+    <div style="font-family:'Lato',sans-serif;font-size:11pt;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:#00796B;margin-bottom:10px;">&#9998; Fill in the gap</div>
+    <div style="font-family:'Lato',sans-serif;font-size:14pt;font-weight:700;color:#333333;margin-bottom:16px;line-height:1.5;">A student wants to display an image called <code style="font-family:'Courier New',monospace;background:#f0f0f0;padding:1px 6px;border-radius:3px;">dog.png</code>. Which attribute name belongs in the gap?</div>
+    <div style="background:#1e1e2e;border-radius:6px;padding:16px 20px;margin-bottom:16px;overflow-x:auto;">
+      <code style="font-family:'Courier New',Courier,monospace;font-size:13pt;line-height:1.8;color:#cdd6f4;white-space:pre;display:block;"><span style="color:#89b4fa;">&lt;img</span> <span style="background:#3d3d5c;padding:2px 8px;border-radius:4px;color:#fab387;font-weight:700;">&#9744; &nbsp;&nbsp;&nbsp;</span>=<span style="color:#fab387;">"dog.png"</span> <span style="color:#a6e3a1;">alt</span>=<span style="color:#fab387;">"A golden dog"</span><span style="color:#89b4fa;">&gt;</span></code>
+    </div>
+    <div style="font-family:'Lato',sans-serif;font-size:13pt;color:#555555;margin-bottom:10px;">Choose the correct attribute name:</div>
+    <input type="radio" id="q2_a" name="q2">
+    <input type="radio" id="q2_b" name="q2">
+    <input type="radio" id="q2_c" name="q2">
+    <input type="radio" id="q2_d" name="q2">
+    <div class="qbox2">
+      <label for="q2_a" class="word-chip">href</label>
+      <label for="q2_b" class="word-chip">link</label>
+      <label for="q2_c" class="word-chip">src</label>
+      <label for="q2_d" class="word-chip">file</label>
+      <div class="fb fb-ok fb2-ok">
+        &#10003; Correct! <code style="font-family:'Courier New',monospace;">src</code> stands for <strong>source</strong> &mdash; it tells the browser the name of the image file to fetch and display.
+        <div class="reveal-correct"><div style="background:#1e1e2e;border-radius:6px;padding:14px 18px;margin-top:10px;overflow-x:auto;"><code style="font-family:'Courier New',Courier,monospace;font-size:13pt;line-height:1.8;color:#cdd6f4;white-space:pre;display:block;"><span style="color:#89b4fa;">&lt;img</span> <span style="color:#a6e3a1;">src</span>=<span style="color:#fab387;">"dog.png"</span> <span style="color:#a6e3a1;">alt</span>=<span style="color:#fab387;">"A golden dog"</span><span style="color:#89b4fa;">&gt;</span></code></div></div>
+      </div>
+      <div class="fb fb-bad fb2-bad">&#10007; <code style="font-family:'Courier New',monospace;">href</code> belongs in the <code style="font-family:'Courier New',monospace;">&lt;a&gt;</code> link tag to point to a web address. For images, use <code style="font-family:'Courier New',monospace;">src</code> (short for <em>source</em>).</div>
+      <div class="fb fb-bad fb2-bad2">&#10007; <code style="font-family:'Courier New',monospace;">link</code> is not a valid <code style="font-family:'Courier New',monospace;">&lt;img&gt;</code> attribute. The correct attribute that tells the browser which image file to show is <code style="font-family:'Courier New',monospace;">src</code>.</div>
+      <div class="fb fb-bad fb2-bad3">&#10007; <code style="font-family:'Courier New',monospace;">file</code> is not a valid HTML attribute. HTML uses <code style="font-family:'Courier New',monospace;">src</code> &mdash; short for <em>source</em> &mdash; to point to the image file.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     SECTION 2 — THE alt ATTRIBUTE
+============================================================ -->
+<div style="margin-bottom:48px;padding-bottom:48px;border-bottom:1px solid #d0d0d0;">
+  <div style="display:flex;align-items:center;gap:14px;margin-bottom:20px;padding-bottom:14px;border-bottom:2px solid #007BA6;">
+    <div style="min-width:36px;height:36px;border-radius:50%;background:#007BA6;color:#fff;font-family:'Lato',sans-serif;font-size:14pt;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;">2</div>
+    <div style="font-family:'Lato',sans-serif;font-size:18pt;font-weight:700;color:#007BA6;">The <code style="font-family:'Courier New',monospace;font-size:16pt;">alt</code> Attribute</div>
+    <div style="margin-left:auto;font-family:'Lato',sans-serif;font-size:10pt;font-weight:700;color:#007BA6;background:#e3f2fd;padding:4px 12px;border-radius:20px;white-space:nowrap;border:1px solid #b3d4e8;flex-shrink:0;">&#9679; ~3 minutes</div>
+  </div>
+
+  <div style="background:#ffffff;border:1px solid #d0d0d0;border-radius:6px;padding:18px 22px;margin-bottom:16px;">
+    <p style="font-family:'Lato',sans-serif;font-size:14pt;color:#333333;line-height:1.65;margin:0 0 12px;">The <strong style="color:#C62828;"><code style="font-family:'Courier New',monospace;">alt</code></strong> attribute stands for <strong>alternative text</strong> &mdash; a short description of what the image shows. You should <strong>always</strong> include it. The alt text is not normally visible on the page, but it matters enormously for three important reasons.</p>
+  </div>
+
+  <div style="background:#ffffff;border:1px solid #d0d0d0;border-radius:6px;padding:18px 22px;margin:16px 0;">
+    <div style="font-family:'Lato',sans-serif;font-size:12pt;font-weight:700;color:#007BA6;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:12px;">Three reasons alt text matters</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;">
+      <div style="background:#f5f5f5;border-radius:6px;padding:14px 16px;border-top:3px solid #C62828;"><div style="font-family:'Lato',sans-serif;font-size:12pt;font-weight:700;color:#C62828;margin-bottom:6px;">1. Image fails to load</div><div style="font-family:'Lato',sans-serif;font-size:12pt;color:#333;">If the file is missing or the internet is slow, the browser shows the alt text inside the image box so the user still understands what should be there.</div></div>
+      <div style="background:#f5f5f5;border-radius:6px;padding:14px 16px;border-top:3px solid #007BA6;"><div style="font-family:'Lato',sans-serif;font-size:12pt;font-weight:700;color:#007BA6;margin-bottom:6px;">2. Screen readers</div><div style="font-family:'Lato',sans-serif;font-size:12pt;color:#333;">Visually impaired users use software that reads web pages aloud. The screen reader reads the alt text so the user knows what the image shows.</div></div>
+      <div style="background:#f5f5f5;border-radius:6px;padding:14px 16px;border-top:3px solid #388e3c;"><div style="font-family:'Lato',sans-serif;font-size:12pt;font-weight:700;color:#388e3c;margin-bottom:6px;">3. Search engines</div><div style="font-family:'Lato',sans-serif;font-size:12pt;color:#333;">Search engines like Google cannot see images. They read alt text to understand what the image contains and rank it in search results.</div></div>
+    </div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0;">
+    <div>
+      <div style="font-family:'Lato',sans-serif;font-size:12pt;font-weight:700;color:#C62828;margin-bottom:8px;text-transform:uppercase;letter-spacing:0.04em;">&#10007; Poor alt text</div>
+      <div style="background:#1e1e2e;border-radius:6px;padding:14px 18px;overflow-x:auto;margin-bottom:8px;"><code style="font-family:'Courier New',Courier,monospace;font-size:12pt;line-height:1.8;color:#cdd6f4;white-space:pre;display:block;"><span style="color:#89b4fa;">&lt;img</span> <span style="color:#a6e3a1;">src</span>=<span style="color:#fab387;">"cat.jpg"</span> <span style="color:#a6e3a1;">alt</span>=<span style="color:#fab387;">"image"</span><span style="color:#89b4fa;">&gt;</span></code></div>
+      <div style="background:#ffebee;border:1px solid #ef9a9a;border-radius:6px;padding:10px 14px;font-family:'Lato',sans-serif;font-size:13pt;color:#7f0000;">Not helpful &mdash; &ldquo;image&rdquo; tells nobody anything about what is actually shown.</div>
+    </div>
+    <div>
+      <div style="font-family:'Lato',sans-serif;font-size:12pt;font-weight:700;color:#388e3c;margin-bottom:8px;text-transform:uppercase;letter-spacing:0.04em;">&#10003; Good alt text</div>
+      <div style="background:#1e1e2e;border-radius:6px;padding:14px 18px;overflow-x:auto;margin-bottom:8px;"><code style="font-family:'Courier New',Courier,monospace;font-size:12pt;line-height:1.8;color:#cdd6f4;white-space:pre;display:block;"><span style="color:#89b4fa;">&lt;img</span> <span style="color:#a6e3a1;">src</span>=<span style="color:#fab387;">"cat.jpg"</span>
+     <span style="color:#a6e3a1;">alt</span>=<span style="color:#fab387;">"A ginger cat asleep
+          in a sunny garden"</span><span style="color:#89b4fa;">&gt;</span></code></div>
+      <div style="background:#e8f5e9;border:1px solid #81c784;border-radius:6px;padding:10px 14px;font-family:'Lato',sans-serif;font-size:13pt;color:#1b5e20;">Descriptive &mdash; a screen reader or search engine understands exactly what is shown.</div>
+    </div>
+  </div>
+
+  <!-- Q3 MCQ -->
+  <div style="background:#fafafa;border:1px solid #d0d0d0;border-radius:6px;padding:18px 22px;margin-top:20px;">
+    <div style="font-family:'Lato',sans-serif;font-size:11pt;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:#00796B;margin-bottom:10px;">&#10003; Check your understanding</div>
+    <div style="font-family:'Lato',sans-serif;font-size:14pt;font-weight:700;color:#333333;margin-bottom:14px;line-height:1.5;">A student writes <code style="font-family:'Courier New',monospace;">&lt;img src="sunset.jpg" alt="A bright orange sunset over the sea"&gt;</code> but the image file is missing. What does the browser show?</div>
+    <input type="radio" id="q3_a" name="q3">
+    <input type="radio" id="q3_b" name="q3">
+    <input type="radio" id="q3_c" name="q3">
+    <input type="radio" id="q3_d" name="q3">
+    <div class="qbox3">
+      <label for="q3_a" class="opt">The text &ldquo;A bright orange sunset over the sea&rdquo; is shown in place of the missing image</label>
+      <label for="q3_b" class="opt">The page crashes completely and shows a browser error screen</label>
+      <label for="q3_c" class="opt">Nothing &mdash; the browser leaves a blank invisible space and ignores the alt attribute</label>
+      <label for="q3_d" class="opt">The browser automatically searches the internet for a sunset photo to use instead</label>
+      <div class="fb fb-ok fb3-ok">&#10003; Correct! When an image cannot load the browser displays the <code style="font-family:'Courier New',monospace;">alt</code> text inside the broken image box. This is exactly why writing a <strong>meaningful description</strong> matters &mdash; it keeps the page useful even when images fail.</div>
+      <div class="fb fb-bad fb3-bad">&#10007; Pages do not crash when an image is missing. The browser handles this gracefully by showing the alt text instead and loading the rest of the page normally.</div>
+      <div class="fb fb-bad fb3-bad2">&#10007; The space is not invisible &mdash; the browser shows a broken image icon and the alt text inside it. That is exactly why providing good alt text is so important.</div>
+      <div class="fb fb-bad fb3-bad3">&#10007; Browsers do not search the internet for replacement images. They use the <code style="font-family:'Courier New',monospace;">alt</code> text that the developer has already written in the HTML code.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     SECTION 3 — CHANGING IMAGE SIZE
+============================================================ -->
+<div style="margin-bottom:48px;padding-bottom:48px;border-bottom:1px solid #d0d0d0;">
+  <div style="display:flex;align-items:center;gap:14px;margin-bottom:20px;padding-bottom:14px;border-bottom:2px solid #007BA6;">
+    <div style="min-width:36px;height:36px;border-radius:50%;background:#007BA6;color:#fff;font-family:'Lato',sans-serif;font-size:14pt;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;">3</div>
+    <div style="font-family:'Lato',sans-serif;font-size:18pt;font-weight:700;color:#007BA6;">Changing Image Size</div>
+    <div style="margin-left:auto;font-family:'Lato',sans-serif;font-size:10pt;font-weight:700;color:#007BA6;background:#e3f2fd;padding:4px 12px;border-radius:20px;white-space:nowrap;border:1px solid #b3d4e8;flex-shrink:0;">&#9679; ~4 minutes</div>
+  </div>
+
+  <div style="background:#ffffff;border:1px solid #d0d0d0;border-radius:6px;padding:18px 22px;margin-bottom:16px;">
+    <p style="font-family:'Lato',sans-serif;font-size:14pt;color:#333333;line-height:1.65;margin:0 0 12px;">Without size attributes an image displays at its <strong>original size</strong>. To control how big it appears you use the <strong style="color:#C62828;"><code style="font-family:'Courier New',monospace;">width</code></strong> and <strong style="color:#C62828;"><code style="font-family:'Courier New',monospace;">height</code></strong> attributes. Their values are measured in <strong>pixels (px)</strong> &mdash; the tiny dots of colour that make up a screen.</p>
+    <p style="font-family:'Lato',sans-serif;font-size:14pt;color:#333333;line-height:1.65;margin:0;">A typical school display is about 1920 pixels wide, so <code style="font-family:'Courier New',monospace;">width="300"</code> makes an image roughly one sixth of the screen width.</p>
+  </div>
+
+  <div style="border-left:4px solid #007BA6;background:#e3f2fd;padding:14px 18px;border-radius:0 6px 6px 0;margin:16px 0;">
+    <div style="font-family:'Lato',sans-serif;font-size:11pt;font-weight:700;color:#007BA6;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:6px;">&#128161; Top tip &mdash; set only width to keep proportions</div>
+    <p style="font-family:'Lato',sans-serif;font-size:14pt;color:#0d47a1;line-height:1.6;margin:0;">If you set <em>both</em> <code style="font-family:'Courier New',monospace;">width</code> and <code style="font-family:'Courier New',monospace;">height</code> to values that do not match the original proportions, the image will look <strong>squashed or stretched</strong>. The safest approach is to set <strong>only <code style="font-family:'Courier New',monospace;">width</code></strong> &mdash; the browser then scales the height automatically to keep the image looking natural.</p>
+  </div>
+
+  <div style="background:#ffffff;border:1px solid #d0d0d0;border-radius:6px;padding:18px 22px;margin:16px 0;">
+    <div style="font-family:'Lato',sans-serif;font-size:12pt;font-weight:700;color:#007BA6;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:12px;">Setting width &mdash; comparing sizes</div>
+    <div style="background:#1e1e2e;border-radius:6px;padding:16px 20px;overflow-x:auto;margin-bottom:16px;">
+      <code style="font-family:'Courier New',Courier,monospace;font-size:12pt;line-height:1.9;color:#cdd6f4;white-space:pre;display:block;"><span style="color:#6c7086;">&lt;!-- Width only — proportions preserved &#10003; --&gt;</span>
+<span style="color:#89b4fa;">&lt;img</span> <span style="color:#a6e3a1;">src</span>=<span style="color:#fab387;">"cat.jpg"</span> <span style="color:#a6e3a1;">alt</span>=<span style="color:#fab387;">"cat"</span> <span style="color:#a6e3a1;">width</span>=<span style="color:#fab387;">"300"</span><span style="color:#89b4fa;">&gt;</span>
+
+<span style="color:#6c7086;">&lt;!-- Both set — may squash the image &#10007; --&gt;</span>
+<span style="color:#89b4fa;">&lt;img</span> <span style="color:#a6e3a1;">src</span>=<span style="color:#fab387;">"cat.jpg"</span> <span style="color:#a6e3a1;">alt</span>=<span style="color:#fab387;">"cat"</span> <span style="color:#a6e3a1;">width</span>=<span style="color:#fab387;">"300"</span> <span style="color:#a6e3a1;">height</span>=<span style="color:#fab387;">"300"</span><span style="color:#89b4fa;">&gt;</span></code>
+    </div>
+    <div style="display:flex;align-items:flex-end;gap:24px;flex-wrap:wrap;">
+      <div style="text-align:center;"><div style="width:55px;height:41px;background:#e3f2fd;border:2px dashed #007BA6;border-radius:4px;display:flex;align-items:center;justify-content:center;margin:0 auto 6px;"><span style="font-size:18px;">&#128444;&#65039;</span></div><div style="font-family:'Courier New',monospace;font-size:9pt;color:#007BA6;font-weight:700;">width="100"</div><div style="font-family:'Lato',sans-serif;font-size:9pt;color:#388e3c;font-weight:700;">Natural &#10003;</div></div>
+      <div style="text-align:center;"><div style="width:100px;height:75px;background:#e3f2fd;border:2px dashed #007BA6;border-radius:4px;display:flex;align-items:center;justify-content:center;margin:0 auto 6px;"><span style="font-size:28px;">&#128444;&#65039;</span></div><div style="font-family:'Courier New',monospace;font-size:9pt;color:#007BA6;font-weight:700;">width="200"</div><div style="font-family:'Lato',sans-serif;font-size:9pt;color:#388e3c;font-weight:700;">Natural &#10003;</div></div>
+      <div style="text-align:center;"><div style="width:100px;height:100px;background:#ffebee;border:2px dashed #C62828;border-radius:4px;display:flex;align-items:center;justify-content:center;margin:0 auto 6px;"><span style="font-size:36px;">&#128444;&#65039;</span></div><div style="font-family:'Courier New',monospace;font-size:9pt;color:#C62828;font-weight:700;">width="200" height="200"</div><div style="font-family:'Lato',sans-serif;font-size:9pt;color:#C62828;font-weight:700;">May squash &#10007;</div></div>
+    </div>
+  </div>
+
+  <!-- Q4 FITG -->
+  <div style="background:#fafafa;border:1px solid #d0d0d0;border-radius:6px;padding:18px 22px;margin-top:20px;">
+    <div style="font-family:'Lato',sans-serif;font-size:11pt;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:#00796B;margin-bottom:10px;">&#9998; Fill in the gap</div>
+    <div style="font-family:'Lato',sans-serif;font-size:14pt;font-weight:700;color:#333333;margin-bottom:16px;line-height:1.5;">A student wants to display their image at <strong>250 pixels wide</strong>. Which attribute name belongs in the gap?</div>
+    <div style="background:#1e1e2e;border-radius:6px;padding:16px 20px;margin-bottom:16px;overflow-x:auto;">
+      <code style="font-family:'Courier New',Courier,monospace;font-size:13pt;line-height:1.8;color:#cdd6f4;white-space:pre;display:block;"><span style="color:#89b4fa;">&lt;img</span> <span style="color:#a6e3a1;">src</span>=<span style="color:#fab387;">"sunset.jpg"</span> <span style="color:#a6e3a1;">alt</span>=<span style="color:#fab387;">"sunset"</span> <span style="background:#3d3d5c;padding:2px 8px;border-radius:4px;color:#fab387;font-weight:700;">&#9744; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>=<span style="color:#fab387;">"250"</span><span style="color:#89b4fa;">&gt;</span></code>
+    </div>
+    <div style="font-family:'Lato',sans-serif;font-size:13pt;color:#555555;margin-bottom:10px;">Choose the correct attribute name:</div>
+    <input type="radio" id="q4_a" name="q4">
+    <input type="radio" id="q4_b" name="q4">
+    <input type="radio" id="q4_c" name="q4">
+    <input type="radio" id="q4_d" name="q4">
+    <div class="qbox4">
+      <label for="q4_a" class="word-chip">size</label>
+      <label for="q4_b" class="word-chip">width</label>
+      <label for="q4_c" class="word-chip">pixels</label>
+      <label for="q4_d" class="word-chip">scale</label>
+      <div class="fb fb-ok fb4-ok">
+        &#10003; Correct! <code style="font-family:'Courier New',monospace;">width</code> sets how many pixels wide the image should be. Setting only <code style="font-family:'Courier New',monospace;">width</code> (not <code style="font-family:'Courier New',monospace;">height</code> too) lets the browser scale the height automatically so the image keeps its natural shape.
+        <div class="reveal-correct"><div style="background:#1e1e2e;border-radius:6px;padding:14px 18px;margin-top:10px;overflow-x:auto;"><code style="font-family:'Courier New',Courier,monospace;font-size:13pt;line-height:1.8;color:#cdd6f4;white-space:pre;display:block;"><span style="color:#89b4fa;">&lt;img</span> <span style="color:#a6e3a1;">src</span>=<span style="color:#fab387;">"sunset.jpg"</span> <span style="color:#a6e3a1;">alt</span>=<span style="color:#fab387;">"sunset"</span> <span style="color:#a6e3a1;">width</span>=<span style="color:#fab387;">"250"</span><span style="color:#89b4fa;">&gt;</span></code></div></div>
+      </div>
+      <div class="fb fb-bad fb4-bad">&#10007; <code style="font-family:'Courier New',monospace;">size</code> is not a valid <code style="font-family:'Courier New',monospace;">&lt;img&gt;</code> attribute. For images use <code style="font-family:'Courier New',monospace;">width</code> to set the pixel width and <code style="font-family:'Courier New',monospace;">height</code> for the pixel height.</div>
+      <div class="fb fb-bad fb4-bad2">&#10007; <code style="font-family:'Courier New',monospace;">pixels</code> is the unit of measurement, not an attribute name. The attribute you need is <code style="font-family:'Courier New',monospace;">width</code> &mdash; the value <code style="font-family:'Courier New',monospace;">"250"</code> is already understood to be in pixels.</div>
+      <div class="fb fb-bad fb4-bad3">&#10007; <code style="font-family:'Courier New',monospace;">scale</code> is not a valid HTML image attribute. Use <code style="font-family:'Courier New',monospace;">width="250"</code> to make the image 250 pixels wide.</div>
+    </div>
+  </div>
+
+  <!-- Q5 MCQ -->
+  <div style="background:#fafafa;border:1px solid #d0d0d0;border-radius:6px;padding:18px 22px;margin-top:20px;">
+    <div style="font-family:'Lato',sans-serif;font-size:11pt;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:#00796B;margin-bottom:10px;">&#10003; Check your understanding</div>
+    <div style="font-family:'Lato',sans-serif;font-size:14pt;font-weight:700;color:#333333;margin-bottom:14px;line-height:1.5;">Why is it usually better to set <strong>only</strong> the <code style="font-family:'Courier New',monospace;">width</code> attribute rather than setting both <code style="font-family:'Courier New',monospace;">width</code> and <code style="font-family:'Courier New',monospace;">height</code>?</div>
+    <input type="radio" id="q5_a" name="q5">
+    <input type="radio" id="q5_b" name="q5">
+    <input type="radio" id="q5_c" name="q5">
+    <input type="radio" id="q5_d" name="q5">
+    <div class="qbox5">
+      <label for="q5_a" class="opt">HTML does not support the <code style="font-family:'Courier New',monospace;">height</code> attribute &mdash; it was removed in newer versions</label>
+      <label for="q5_b" class="opt">Setting both attributes makes the page load twice as slowly</label>
+      <label for="q5_c" class="opt">Setting only <code style="font-family:'Courier New',monospace;">width</code> lets the browser calculate the correct height automatically, keeping the image in proportion so it does not look stretched or squashed</label>
+      <label for="q5_d" class="opt">You can only set <code style="font-family:'Courier New',monospace;">height</code> after the page has fully loaded in the browser</label>
+      <div class="fb fb-ok fb5-ok">&#10003; Correct! When you set only <code style="font-family:'Courier New',monospace;">width</code>, the browser works out the right <code style="font-family:'Courier New',monospace;">height</code> automatically to keep the original proportions. Setting both to unmatched values squashes or stretches the image.</div>
+      <div class="fb fb-bad fb5-bad">&#10007; HTML absolutely does support the <code style="font-family:'Courier New',monospace;">height</code> attribute &mdash; it is perfectly valid. The reason to avoid setting <em>both</em> at mismatched values is to prevent the image looking distorted.</div>
+      <div class="fb fb-bad fb5-bad2">&#10007; The number of attributes has no effect on page load speed. The real reason to set only <code style="font-family:'Courier New',monospace;">width</code> is so the browser can scale the height proportionally and keep the image looking natural.</div>
+      <div class="fb fb-bad fb5-bad3">&#10007; Both <code style="font-family:'Courier New',monospace;">width</code> and <code style="font-family:'Courier New',monospace;">height</code> can be set at any point in the HTML code &mdash; there is no loading restriction. The key reason to set only <code style="font-family:'Courier New',monospace;">width</code> is proportional scaling.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     SECTION 4 — ALIGNMENT & BORDER
+============================================================ -->
+<div style="margin-bottom:48px;padding-bottom:48px;border-bottom:1px solid #d0d0d0;">
+  <div style="display:flex;align-items:center;gap:14px;margin-bottom:20px;padding-bottom:14px;border-bottom:2px solid #007BA6;">
+    <div style="min-width:36px;height:36px;border-radius:50%;background:#007BA6;color:#fff;font-family:'Lato',sans-serif;font-size:14pt;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;">4</div>
+    <div style="font-family:'Lato',sans-serif;font-size:18pt;font-weight:700;color:#007BA6;">Alignment &amp; Border</div>
+    <div style="margin-left:auto;font-family:'Lato',sans-serif;font-size:10pt;font-weight:700;color:#007BA6;background:#e3f2fd;padding:4px 12px;border-radius:20px;white-space:nowrap;border:1px solid #b3d4e8;flex-shrink:0;">&#9679; ~4 minutes</div>
+  </div>
+
+  <div style="background:#ffffff;border:1px solid #d0d0d0;border-radius:6px;padding:18px 22px;margin-bottom:16px;">
+    <p style="font-family:'Lato',sans-serif;font-size:14pt;color:#333333;line-height:1.65;margin:0 0 12px;">Two more useful attributes control <em>where</em> the image sits on the page and whether it has a visible frame: <strong style="color:#C62828;"><code style="font-family:'Courier New',monospace;">align</code></strong> positions the image, and <strong style="color:#C62828;"><code style="font-family:'Courier New',monospace;">border</code></strong> draws a solid line around it. Both go inside the <code style="font-family:'Courier New',monospace;">&lt;img&gt;</code> tag alongside your other attributes.</p>
+  </div>
+
+  <div style="background:#ffffff;border:1px solid #d0d0d0;border-radius:6px;padding:18px 22px;margin:16px 0;">
+    <div style="font-family:'Lato',sans-serif;font-size:12pt;font-weight:700;color:#007BA6;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:12px;">The align attribute &mdash; three values</div>
+    <div style="overflow-x:auto;margin-bottom:16px;">
+      <table style="width:100%;border-collapse:collapse;font-family:'Lato',sans-serif;font-size:13pt;">
+        <thead><tr><th style="background:#007BA6;color:#fff;padding:10px 14px;text-align:left;font-weight:700;border:1px solid #007BA6;">Value</th><th style="background:#007BA6;color:#fff;padding:10px 14px;text-align:left;font-weight:700;border:1px solid #007BA6;">What it does</th><th style="background:#007BA6;color:#fff;padding:10px 14px;text-align:left;font-weight:700;border:1px solid #007BA6;">Does text wrap?</th></tr></thead>
+        <tbody>
+          <tr><td style="padding:9px 14px;border:1px solid #d0d0d0;"><code style="font-family:'Courier New',monospace;font-weight:700;color:#C62828;">align="left"</code></td><td style="padding:9px 14px;border:1px solid #d0d0d0;">Image floats to the <strong>left</strong></td><td style="padding:9px 14px;border:1px solid #d0d0d0;">Yes &mdash; text flows down the right side</td></tr>
+          <tr><td style="padding:9px 14px;border:1px solid #d0d0d0;background:#f9f9f9;"><code style="font-family:'Courier New',monospace;font-weight:700;color:#C62828;">align="right"</code></td><td style="padding:9px 14px;border:1px solid #d0d0d0;background:#f9f9f9;">Image floats to the <strong>right</strong></td><td style="padding:9px 14px;border:1px solid #d0d0d0;background:#f9f9f9;">Yes &mdash; text flows down the left side</td></tr>
+          <tr><td style="padding:9px 14px;border:1px solid #d0d0d0;"><code style="font-family:'Courier New',monospace;font-weight:700;color:#C62828;">align="center"</code></td><td style="padding:9px 14px;border:1px solid #d0d0d0;">Image sits in the <strong>centre</strong></td><td style="padding:9px 14px;border:1px solid #d0d0d0;">No &mdash; text starts below the image</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div style="background:#1e1e2e;border-radius:6px;padding:16px 20px;overflow-x:auto;margin-bottom:14px;">
+      <code style="font-family:'Courier New',Courier,monospace;font-size:12pt;line-height:1.9;color:#cdd6f4;white-space:pre;display:block;"><span style="color:#6c7086;">&lt;!-- Image on the left, text wraps right --&gt;</span>
+<span style="color:#89b4fa;">&lt;img</span> <span style="color:#a6e3a1;">src</span>=<span style="color:#fab387;">"cat.jpg"</span> <span style="color:#a6e3a1;">alt</span>=<span style="color:#fab387;">"cat"</span> <span style="color:#a6e3a1;">width</span>=<span style="color:#fab387;">"150"</span> <span style="color:#a6e3a1;">align</span>=<span style="color:#fab387;">"left"</span><span style="color:#89b4fa;">&gt;</span>
+<span style="color:#89dceb;">&lt;p&gt;</span>This text flows down the right side of the image.<span style="color:#89dceb;">&lt;/p&gt;</span></code>
+    </div>
+    <div style="background:#ffffff;border:2px solid #d0d0d0;border-radius:6px;padding:14px 18px;min-height:80px;">
+      <div style="float:left;margin:0 14px 4px 0;"><div style="width:60px;height:45px;background:#e3f2fd;border:2px dashed #007BA6;border-radius:4px;display:flex;align-items:center;justify-content:center;"><span style="font-size:20px;">&#128444;&#65039;</span></div></div>
+      <p style="font-family:'Lato',sans-serif;font-size:13pt;color:#333;margin:0;line-height:1.6;">This text flows down the right side of the image.</p>
+      <div style="clear:both;"></div>
+    </div>
+  </div>
+
+  <div style="background:#ffffff;border:1px solid #d0d0d0;border-radius:6px;padding:18px 22px;margin:16px 0;">
+    <div style="font-family:'Lato',sans-serif;font-size:12pt;font-weight:700;color:#007BA6;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:12px;">The border attribute</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+      <div>
+        <p style="font-family:'Lato',sans-serif;font-size:14pt;color:#333333;line-height:1.65;margin:0 0 10px;">The <code style="font-family:'Courier New',monospace;">border</code> attribute adds a solid black line around the image. The value is the <strong>thickness in pixels</strong>. <code style="font-family:'Courier New',monospace;">border="0"</code> means no border (the default). <code style="font-family:'Courier New',monospace;">border="5"</code> gives a thick visible border.</p>
+      </div>
+      <div style="background:#1e1e2e;border-radius:6px;padding:14px 18px;overflow-x:auto;">
+        <code style="font-family:'Courier New',Courier,monospace;font-size:12pt;line-height:1.9;color:#cdd6f4;white-space:pre;display:block;"><span style="color:#6c7086;">&lt;!-- no border --&gt;</span>
+<span style="color:#89b4fa;">&lt;img</span> <span style="color:#a6e3a1;">src</span>=<span style="color:#fab387;">"cat.jpg"</span> <span style="color:#a6e3a1;">alt</span>=<span style="color:#fab387;">"cat"</span> <span style="color:#a6e3a1;">border</span>=<span style="color:#fab387;">"0"</span><span style="color:#89b4fa;">&gt;</span>
+<span style="color:#6c7086;">&lt;!-- thick border --&gt;</span>
+<span style="color:#89b4fa;">&lt;img</span> <span style="color:#a6e3a1;">src</span>=<span style="color:#fab387;">"cat.jpg"</span> <span style="color:#a6e3a1;">alt</span>=<span style="color:#fab387;">"cat"</span> <span style="color:#a6e3a1;">border</span>=<span style="color:#fab387;">"5"</span><span style="color:#89b4fa;">&gt;</span></code>
+      </div>
+    </div>
+    <div style="display:flex;gap:32px;align-items:center;margin-top:16px;flex-wrap:wrap;">
+      <div style="text-align:center;"><div style="width:70px;height:52px;background:#e3f2fd;border-radius:4px;display:flex;align-items:center;justify-content:center;margin:0 auto 6px;"><span style="font-size:24px;">&#128444;&#65039;</span></div><div style="font-family:'Courier New',monospace;font-size:10pt;color:#555;">border="0"</div><div style="font-family:'Lato',sans-serif;font-size:10pt;color:#555;">No border</div></div>
+      <div style="text-align:center;"><div style="width:70px;height:52px;background:#e3f2fd;border:2px solid #000;border-radius:2px;display:flex;align-items:center;justify-content:center;margin:0 auto 6px;"><span style="font-size:24px;">&#128444;&#65039;</span></div><div style="font-family:'Courier New',monospace;font-size:10pt;color:#555;">border="2"</div><div style="font-family:'Lato',sans-serif;font-size:10pt;color:#555;">Thin border</div></div>
+      <div style="text-align:center;"><div style="width:70px;height:52px;background:#e3f2fd;border:5px solid #000;border-radius:1px;display:flex;align-items:center;justify-content:center;margin:0 auto 6px;"><span style="font-size:24px;">&#128444;&#65039;</span></div><div style="font-family:'Courier New',monospace;font-size:10pt;color:#555;">border="5"</div><div style="font-family:'Lato',sans-serif;font-size:10pt;color:#555;">Thick border</div></div>
+    </div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0;">
+    <div>
+      <div style="font-family:'Lato',sans-serif;font-size:12pt;font-weight:700;color:#007BA6;margin-bottom:8px;text-transform:uppercase;letter-spacing:0.04em;">HTML Code</div>
+      <div style="background:#1e1e2e;border-radius:6px;padding:14px 18px;overflow-x:auto;height:100%;">
+        <code style="font-family:'Courier New',Courier,monospace;font-size:12pt;line-height:1.8;color:#cdd6f4;white-space:pre;display:block;"><span style="color:#89b4fa;">&lt;img</span>
+  <span style="color:#a6e3a1;">src</span>=<span style="color:#fab387;">"cat.jpg"</span>
+  <span style="color:#a6e3a1;">alt</span>=<span style="color:#fab387;">"A fluffy cat"</span>
+  <span style="color:#a6e3a1;">width</span>=<span style="color:#fab387;">"180"</span>
+  <span style="color:#a6e3a1;">align</span>=<span style="color:#fab387;">"left"</span>
+  <span style="color:#a6e3a1;">border</span>=<span style="color:#fab387;">"3"</span><span style="color:#89b4fa;">&gt;</span>
+<span style="color:#89dceb;">&lt;p&gt;</span>This is my cat.
+She loves sunny days.<span style="color:#89dceb;">&lt;/p&gt;</span></code>
+      </div>
+    </div>
+    <div>
+      <div style="font-family:'Lato',sans-serif;font-size:12pt;font-weight:700;color:#007BA6;margin-bottom:8px;text-transform:uppercase;letter-spacing:0.04em;">What it looks like in a browser</div>
+      <div style="background:#ffffff;border:2px solid #d0d0d0;border-radius:6px;padding:16px 20px;height:calc(100% - 36px);min-height:90px;">
+        <div style="float:left;margin:0 14px 4px 0;"><div style="width:68px;height:51px;background:#e3f2fd;border:3px solid #333;border-radius:2px;display:flex;align-items:center;justify-content:center;"><span style="font-size:22px;">&#128444;&#65039;</span></div></div>
+        <p style="font-family:'Lato',sans-serif;font-size:13pt;color:#333;margin:0;line-height:1.6;">This is my cat. She loves sunny days.</p>
+        <div style="clear:both;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q6 FITG -->
+  <div style="background:#fafafa;border:1px solid #d0d0d0;border-radius:6px;padding:18px 22px;margin-top:20px;">
+    <div style="font-family:'Lato',sans-serif;font-size:11pt;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:#00796B;margin-bottom:10px;">&#9998; Fill in the gap</div>
+    <div style="font-family:'Lato',sans-serif;font-size:14pt;font-weight:700;color:#333333;margin-bottom:16px;line-height:1.5;">A student wants their image on the <strong>left</strong> so that text wraps down the <strong>right</strong> side. Which value belongs in the gap?</div>
+    <div style="background:#1e1e2e;border-radius:6px;padding:16px 20px;margin-bottom:16px;overflow-x:auto;">
+      <code style="font-family:'Courier New',Courier,monospace;font-size:13pt;line-height:1.8;color:#cdd6f4;white-space:pre;display:block;"><span style="color:#89b4fa;">&lt;img</span> <span style="color:#a6e3a1;">src</span>=<span style="color:#fab387;">"dog.jpg"</span> <span style="color:#a6e3a1;">alt</span>=<span style="color:#fab387;">"dog"</span> <span style="color:#a6e3a1;">width</span>=<span style="color:#fab387;">"150"</span> <span style="color:#a6e3a1;">align</span>=<span style="color:#fab387;">"<span style="background:#3d3d5c;padding:2px 8px;border-radius:4px;color:#fab387;font-weight:700;">&#9744; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>"</span><span style="color:#89b4fa;">&gt;</span></code>
+    </div>
+    <div style="font-family:'Lato',sans-serif;font-size:13pt;color:#555555;margin-bottom:10px;">Choose the correct value for the align attribute:</div>
+    <input type="radio" id="q6_a" name="q6">
+    <input type="radio" id="q6_b" name="q6">
+    <input type="radio" id="q6_c" name="q6">
+    <input type="radio" id="q6_d" name="q6">
+    <div class="qbox6">
+      <label for="q6_a" class="word-chip">left</label>
+      <label for="q6_b" class="word-chip">right</label>
+      <label for="q6_c" class="word-chip">center</label>
+      <label for="q6_d" class="word-chip">float</label>
+      <div class="fb fb-ok fb6-ok">
+        &#10003; Correct! <code style="font-family:'Courier New',monospace;">align="left"</code> floats the image to the left side of the page, and text automatically flows down the right side of it.
+        <div class="reveal-correct"><div style="background:#1e1e2e;border-radius:6px;padding:14px 18px;margin-top:10px;overflow-x:auto;"><code style="font-family:'Courier New',Courier,monospace;font-size:13pt;line-height:1.8;color:#cdd6f4;white-space:pre;display:block;"><span style="color:#89b4fa;">&lt;img</span> <span style="color:#a6e3a1;">src</span>=<span style="color:#fab387;">"dog.jpg"</span> <span style="color:#a6e3a1;">alt</span>=<span style="color:#fab387;">"dog"</span> <span style="color:#a6e3a1;">width</span>=<span style="color:#fab387;">"150"</span> <span style="color:#a6e3a1;">align</span>=<span style="color:#fab387;">"left"</span><span style="color:#89b4fa;">&gt;</span></code></div></div>
+      </div>
+      <div class="fb fb-bad fb6-bad">&#10007; <code style="font-family:'Courier New',monospace;">align="right"</code> would float the image to the <em>right</em> with text wrapping on the left &mdash; the opposite of what is needed. To have text flow down the right side, the image must sit on the <strong>left</strong>.</div>
+      <div class="fb fb-bad fb6-bad2">&#10007; <code style="font-family:'Courier New',monospace;">align="center"</code> places the image in the middle &mdash; text does not wrap around a centred image; it starts below it instead. To get text wrapping, use <code style="font-family:'Courier New',monospace;">"left"</code> or <code style="font-family:'Courier New',monospace;">"right"</code>.</div>
+      <div class="fb fb-bad fb6-bad3">&#10007; <code style="font-family:'Courier New',monospace;">float</code> is a CSS property, not a valid value for the HTML <code style="font-family:'Courier New',monospace;">align</code> attribute. The valid values are <code style="font-family:'Courier New',monospace;">left</code>, <code style="font-family:'Courier New',monospace;">right</code>, and <code style="font-family:'Courier New',monospace;">center</code>.</div>
+    </div>
+  </div>
+
+  <!-- Q7 MCQ -->
+  <div style="background:#fafafa;border:1px solid #d0d0d0;border-radius:6px;padding:18px 22px;margin-top:20px;">
+    <div style="font-family:'Lato',sans-serif;font-size:11pt;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:#00796B;margin-bottom:10px;">&#10003; Check your understanding</div>
+    <div style="font-family:'Lato',sans-serif;font-size:14pt;font-weight:700;color:#333333;margin-bottom:14px;line-height:1.5;">A student writes <code style="font-family:'Courier New',monospace;">&lt;img src="bird.jpg" alt="bird" width="200" border="4"&gt;</code>. What will the image look like?</div>
+    <input type="radio" id="q7_a" name="q7">
+    <input type="radio" id="q7_b" name="q7">
+    <input type="radio" id="q7_c" name="q7">
+    <input type="radio" id="q7_d" name="q7">
+    <div class="qbox7">
+      <label for="q7_a" class="opt">4 pixels wide with a solid border 200 pixels thick around it</label>
+      <label for="q7_b" class="opt">200 pixels wide with a dotted border 4 pixels thick</label>
+      <label for="q7_c" class="opt">200 pixels wide with no border &mdash; the <code style="font-family:'Courier New',monospace;">border</code> attribute only works in CSS, not HTML</label>
+      <label for="q7_d" class="opt">200 pixels wide at its natural proportions, with a solid black border 4 pixels thick around the edge</label>
+      <div class="fb fb-ok fb7-ok">&#10003; Correct! <code style="font-family:'Courier New',monospace;">width="200"</code> makes the image 200 pixels wide (height scales automatically). <code style="font-family:'Courier New',monospace;">border="4"</code> draws a <strong>solid black border</strong> 4 pixels thick all the way around it. Since no <code style="font-family:'Courier New',monospace;">align</code> is set, the image sits in the normal flow of the page.</div>
+      <div class="fb fb-bad fb7-bad">&#10007; You have swapped the two attributes. <code style="font-family:'Courier New',monospace;">width="200"</code> controls the <em>width</em> of the image and <code style="font-family:'Courier New',monospace;">border="4"</code> controls the <em>border thickness</em> &mdash; not the other way around.</div>
+      <div class="fb fb-bad fb7-bad2">&#10007; The <code style="font-family:'Courier New',monospace;">border</code> attribute always produces a <strong>solid</strong> line &mdash; not dotted. Dotted styles require CSS. Here, <code style="font-family:'Courier New',monospace;">border="4"</code> gives a solid 4-pixel thick black frame.</div>
+      <div class="fb fb-bad fb7-bad3">&#10007; The HTML <code style="font-family:'Courier New',monospace;">border</code> attribute on the <code style="font-family:'Courier New',monospace;">&lt;img&gt;</code> tag is perfectly valid and <em>does</em> produce a visible border. Setting <code style="font-family:'Courier New',monospace;">border="4"</code> draws a solid black line 4 pixels thick around the image.</div>
+    </div>
+  </div>
+
+  <!-- Q8 FITG challenge -->
+  <div style="background:#fafafa;border:1px solid #d0d0d0;border-radius:6px;padding:18px 22px;margin-top:20px;">
+    <div style="font-family:'Lato',sans-serif;font-size:11pt;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:#00796B;margin-bottom:10px;">&#9998; Fill in the gap &nbsp;&#11088; Challenge</div>
+    <div style="font-family:'Lato',sans-serif;font-size:14pt;font-weight:700;color:#333333;margin-bottom:16px;line-height:1.5;">The code below has <strong>one mistake</strong> in it. Which option correctly identifies what is wrong and how to fix it?</div>
+    <div style="background:#1e1e2e;border-radius:6px;padding:16px 20px;margin-bottom:16px;overflow-x:auto;">
+      <code style="font-family:'Courier New',Courier,monospace;font-size:13pt;line-height:1.8;color:#cdd6f4;white-space:pre;display:block;"><span style="color:#89b4fa;">&lt;img</span>
+  <span style="color:#a6e3a1;">source</span>=<span style="color:#fab387;">"mountain.jpg"</span>
+  <span style="color:#a6e3a1;">alt</span>=<span style="color:#fab387;">"A snowy mountain"</span>
+  <span style="color:#a6e3a1;">width</span>=<span style="color:#fab387;">"350"</span>
+  <span style="color:#a6e3a1;">align</span>=<span style="color:#fab387;">"left"</span><span style="color:#89b4fa;">&gt;</span></code>
+    </div>
+    <div style="font-family:'Lato',sans-serif;font-size:13pt;color:#555555;margin-bottom:10px;">Choose the correct identification of the error and its fix:</div>
+    <input type="radio" id="q8_a" name="q8">
+    <input type="radio" id="q8_b" name="q8">
+    <input type="radio" id="q8_c" name="q8">
+    <input type="radio" id="q8_d" name="q8">
+    <div class="qbox8">
+      <label for="q8_a" class="word-chip">Change &lt;img&gt; to &lt;image&gt;</label>
+      <label for="q8_b" class="word-chip">Add a closing &lt;/img&gt; tag at the end</label>
+      <label for="q8_c" class="word-chip">Remove the alt attribute &mdash; it is not needed</label>
+      <label for="q8_d" class="word-chip">Change source= to src= &mdash; the attribute is misspelled</label>
+      <div class="fb fb-ok fb8-ok">
+        &#10003; Correct! The attribute is misspelled as <code style="font-family:'Courier New',monospace;">source</code> &mdash; it should be the shorter <code style="font-family:'Courier New',monospace;">src</code>. The browser will not recognise <code style="font-family:'Courier New',monospace;">source</code> and the image will not appear.
+        <div class="reveal-correct"><div style="background:#1e1e2e;border-radius:6px;padding:14px 18px;margin-top:10px;overflow-x:auto;"><code style="font-family:'Courier New',Courier,monospace;font-size:13pt;line-height:1.8;color:#cdd6f4;white-space:pre;display:block;"><span style="color:#6c7086;">&lt;!-- Fix: change "source" to "src" --&gt;</span>
+<span style="color:#89b4fa;">&lt;img</span>
+  <span style="color:#a6e3a1;">src</span>=<span style="color:#fab387;">"mountain.jpg"</span>
+  <span style="color:#a6e3a1;">alt</span>=<span style="color:#fab387;">"A snowy mountain"</span>
+  <span style="color:#a6e3a1;">width</span>=<span style="color:#fab387;">"350"</span>
+  <span style="color:#a6e3a1;">align</span>=<span style="color:#fab387;">"left"</span><span style="color:#89b4fa;">&gt;</span></code></div>
+          <div style="margin-top:12px;font-family:'Lato',sans-serif;font-size:13pt;color:#1b5e20;"><strong>Always remember:</strong> HTML attribute names must be spelled <em>exactly</em> right. Even a tiny mistake like <code style="font-family:'Courier New',monospace;">source</code> instead of <code style="font-family:'Courier New',monospace;">src</code> means the browser ignores the attribute completely and the image will not display.</div>
+        </div>
+      </div>
+      <div class="fb fb-bad fb8-bad">&#10007; <code style="font-family:'Courier New',monospace;">&lt;image&gt;</code> is not a valid HTML tag &mdash; it does not exist. The correct tag is <code style="font-family:'Courier New',monospace;">&lt;img&gt;</code> and that part of the code is already correct. Look more carefully at the attribute names.</div>
+      <div class="fb fb-bad fb8-bad2">&#10007; <code style="font-family:'Courier New',monospace;">&lt;img&gt;</code> is self-closing &mdash; it never needs a closing tag. Adding <code style="font-family:'Courier New',monospace;">&lt;/img&gt;</code> would actually be incorrect HTML. The real mistake is in one of the attribute names.</div>
+      <div class="fb fb-bad fb8-bad3">&#10007; Removing <code style="font-family:'Courier New',monospace;">alt</code> would make the code <em>worse</em>, not better &mdash; alt text is important for accessibility and best practice. The actual mistake is a misspelled attribute name. Can you spot it?</div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     SUMMARY
+============================================================ -->
+<div>
+  <div style="display:flex;align-items:center;gap:14px;margin-bottom:20px;padding-bottom:14px;border-bottom:2px solid #007BA6;">
+    <div style="min-width:36px;height:36px;border-radius:50%;background:#007BA6;color:#fff;font-family:'Lato',sans-serif;font-size:16pt;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;">&#10003;</div>
+    <div style="font-family:'Lato',sans-serif;font-size:18pt;font-weight:700;color:#007BA6;">Summary</div>
+  </div>
+
+  <div style="background:#ffffff;border:1px solid #d0d0d0;border-radius:6px;padding:18px 22px;margin-bottom:16px;">
+    <p style="font-family:'Lato',sans-serif;font-size:14pt;color:#333333;line-height:1.65;margin:0;">Great work &mdash; you have completed the pre-learning for this topic! Here is a quick reminder of every tag and attribute you have covered:</p>
+  </div>
+
+  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px;margin-bottom:16px;">
+    <div style="background:#ffffff;border:1px solid #d0d0d0;border-radius:6px;padding:14px 16px;"><div style="font-family:'Courier New',monospace;font-size:13pt;font-weight:700;color:#C62828;margin-bottom:4px;">&lt;img&gt;</div><div style="font-family:'Lato',sans-serif;font-size:13pt;color:#333333;"><strong>Self-closing</strong> image tag &mdash; no <code style="font-family:'Courier New',monospace;">&lt;/img&gt;</code> needed. All information goes inside as attributes</div></div>
+    <div style="background:#ffffff;border:1px solid #d0d0d0;border-radius:6px;padding:14px 16px;"><div style="font-family:'Courier New',monospace;font-size:13pt;font-weight:700;color:#C62828;margin-bottom:4px;">src="filename"</div><div style="font-family:'Lato',sans-serif;font-size:13pt;color:#333333;"><strong>Source</strong> &mdash; the filename of the image. Must match exactly, including the extension (.jpg, .png etc.)</div></div>
+    <div style="background:#ffffff;border:1px solid #d0d0d0;border-radius:6px;padding:14px 16px;"><div style="font-family:'Courier New',monospace;font-size:13pt;font-weight:700;color:#C62828;margin-bottom:4px;">alt="description"</div><div style="font-family:'Lato',sans-serif;font-size:13pt;color:#333333;">Alternative text &mdash; shown if image fails, read by screen readers, indexed by search engines. Always include it</div></div>
+    <div style="background:#ffffff;border:1px solid #d0d0d0;border-radius:6px;padding:14px 16px;"><div style="font-family:'Courier New',monospace;font-size:13pt;font-weight:700;color:#C62828;margin-bottom:4px;">width="300"</div><div style="font-family:'Lato',sans-serif;font-size:13pt;color:#333333;">Sets the pixel width. Set <strong>only width</strong> to keep proportions &mdash; the browser scales height automatically</div></div>
+    <div style="background:#ffffff;border:1px solid #d0d0d0;border-radius:6px;padding:14px 16px;"><div style="font-family:'Courier New',monospace;font-size:13pt;font-weight:700;color:#C62828;margin-bottom:4px;">align="left/right/center"</div><div style="font-family:'Lato',sans-serif;font-size:13pt;color:#333333;">Positions the image on the page. <code style="font-family:'Courier New',monospace;">left</code> and <code style="font-family:'Courier New',monospace;">right</code> allow text to wrap around the image</div></div>
+    <div style="background:#ffffff;border:1px solid #d0d0d0;border-radius:6px;padding:14px 16px;"><div style="font-family:'Courier New',monospace;font-size:13pt;font-weight:700;color:#C62828;margin-bottom:4px;">border="3"</div><div style="font-family:'Lato',sans-serif;font-size:13pt;color:#333333;">Solid black border around the image. The number is the thickness in pixels. <code style="font-family:'Courier New',monospace;">0</code> = no border</div></div>
+    <div style="background:#ffffff;border:1px solid #d0d0d0;border-radius:6px;padding:14px 16px;"><div style="font-family:'Courier New',monospace;font-size:13pt;font-weight:700;color:#C62828;margin-bottom:4px;">Self-closing tag</div><div style="font-family:'Lato',sans-serif;font-size:13pt;color:#333333;">A tag with no closing pair. <code style="font-family:'Courier New',monospace;">&lt;img&gt;</code> and <code style="font-family:'Courier New',monospace;">&lt;br&gt;</code> are both self-closing &mdash; also called <em>void elements</em></div></div>
+    <div style="background:#ffffff;border:1px solid #d0d0d0;border-radius:6px;padding:14px 16px;"><div style="font-family:'Courier New',monospace;font-size:13pt;font-weight:700;color:#C62828;margin-bottom:4px;">Attribute</div><div style="font-family:'Lato',sans-serif;font-size:13pt;color:#333333;">Extra information inside a tag, written as <code style="font-family:'Courier New',monospace;">name="value"</code>. Both name and value must be spelled exactly right</div></div>
+  </div>
+
+  <div style="border-left:4px solid #007BA6;background:#e3f2fd;padding:14px 18px;border-radius:0 6px 6px 0;margin:14px 0;">
+    <div style="font-family:'Lato',sans-serif;font-size:12pt;font-weight:700;color:#007BA6;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:8px;">In your lesson you will...</div>
+    <ul style="font-family:'Lato',sans-serif;font-size:14pt;color:#0d47a1;line-height:1.8;padding-left:1.4em;margin:0;">
+      <li>Add real images to an HTML page using the <code style="font-family:'Courier New',monospace;">&lt;img&gt;</code> tag</li>
+      <li>Use <code style="font-family:'Courier New',monospace;">width</code> to resize images and see what happens when you set both <code style="font-family:'Courier New',monospace;">width</code> and <code style="font-family:'Courier New',monospace;">height</code></li>
+      <li>Align images left and right so that text wraps around them on the page</li>
+      <li>Add borders around images and combine all attributes together in one tag</li>
+      <li>See what happens when <code style="font-family:'Courier New',monospace;">src</code> is misspelled &mdash; and why good <code style="font-family:'Courier New',monospace;">alt</code> text saves the day</li>
+    </ul>
+  </div>
+
+  <div style="border-left:4px solid #00796B;background:#e8f5e9;padding:12px 16px;border-radius:0 6px 6px 0;margin:14px 0;">
+    <p style="font-family:'Lato',sans-serif;font-size:14pt;font-weight:700;font-style:italic;color:#00796B;line-height:1.6;margin:0;">Well done for completing the pre-learning! Come to your lesson ready to talk about what you found most interesting or most confusing.</p>
+  </div>
+</div>
+
+  </div>
+</div>
+</body>
+</html>
